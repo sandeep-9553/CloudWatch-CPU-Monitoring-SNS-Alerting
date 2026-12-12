@@ -12,9 +12,21 @@ This project demonstrates EC2 CPU utilization monitoring using Amazon CloudWatch
 - Amazon SNS
 - Amazon Linux 2023
 
+
 ## Architecture
 
-EC2 Instance → CloudWatch Metrics → CloudWatch Alarm → SNS → Email
+The following diagram illustrates the workflow of the project.
+
+![CloudWatch CPU Monitoring Architecture](screenshots/architecture.png)
+
+### Workflow
+
+1. EC2 generates CPU utilization metrics.
+2. CloudWatch collects CPU metrics.
+3. CloudWatch Alarm checks whether CPU utilization reaches 70%.
+4. When the threshold is breached, CloudWatch triggers SNS.
+5. SNS is configured to send an email notification.
+
 
 ## Implementation Steps
 
